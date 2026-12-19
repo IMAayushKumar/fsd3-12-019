@@ -1,5 +1,6 @@
-
 import Product from "./Product";
+import { use, Suspense } from "react";
+import { ErrorBoundary } from "react";
 
 const ProductList19 = () => {
   const [products, setProducts] = useState([]);
@@ -33,14 +34,11 @@ const ProductList19 = () => {
   }
 
   return (
-    <main className="products-page">
-      <h1>{products.length} Products</h1>
-      <section className="product-grid">
-        {products.map((item) => (
-          <Product {...item} key={item.id} />
-        ))}
-      </section>
-    </main>
+    <ErrorBoundary fallback={<h3>Something went wrong </h3>}>
+      <Suspense fallback={<h2>Loading Products.....</h2>}>
+        <ProductList19 />
+      </Suspense>
+    </ErrorBoundary>
   );
 };
 export default ProductList19;
